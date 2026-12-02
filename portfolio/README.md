@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# Portafolio · Nelson Erices Briones
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portafolio personal construido con **Next.js App Router**, **React**, **TypeScript** y **Tailwind CSS 4**.
 
-## Available Scripts
+## Stack
 
-In the project directory, you can run:
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- next-themes (tema café/beige y espresso)
+- GSAP + `@gsap/react` para animaciones con `prefers-reduced-motion`
 
-### `npm start`
+## Scripts
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+npm run start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Contenido
 
-### `npm test`
+- `lib/data.ts`: perfil, proyectos, experiencia, educación y habilidades.
+- `lib/site.ts`: datos de contacto, navegación y URL del sitio.
+- `app/`: páginas, layout, SEO, sitemap, robots, manifest, 404 y legales.
+- `components/`: header, footer, tarjetas de proyecto, tema y animaciones.
+- `public/CV_Nelson_Erices_TI_General.pdf`: CV publicado.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Variables de entorno
 
-### `npm run build`
+Copia `.env.example` a `.env.local` y define el dominio público:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+NEXT_PUBLIC_SITE_URL=https://tu-dominio.cl
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Se usa para canonical, Open Graph, sitemap y robots. Si no se define, se usa un fallback del repositorio.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Despliegue
 
-### `npm run eject`
+Compatible con Vercel. La aplicación vive en `portfolio/`, así que configura el **Root Directory** del proyecto en Vercel como `portfolio`, define `NEXT_PUBLIC_SITE_URL` con el dominio final y ejecuta `npm run build`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+El workflow de CI está en `.github/workflows/ci.yml`, en la raíz del repositorio, y ejecuta lint, typecheck y build sobre `portfolio/`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Criterios de contenido
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Solo se publican proyectos relevantes para full-stack, software y Excel/automatización.
+- No se incluyen carpetas vacías, documentos internos, guías personales ni proyectos descartados.
+- No se publican variables de entorno, tokens ni rutas privadas.
+- Los enlaces y métricas se muestran solo cuando hay evidencia verificable.
